@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Night | Sophia & Nicollas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+
+        /* Estiliza o campo principal do select */
+        select {
+            background-color: #333333 !important; /* Um cinza escuro */
+            color: white;             /* Cor do texto para contraste */
+            border: 1px solid #555555; /* Borda sutil */
+            padding: 8px;
+            /* Outros estilos de fonte, etc. */
+        }
+
+        :root {
+            --primary: #e50914;
+            --primary-light: #ff6b6b;
+            --secondary: #b81d24;
+            --dark: #141414;
+            --darker: #0a0a0a;
+            --light: #f5f5f1;
+            --gray: #808080;
+            --gray-light: #b3b3b3;
+            --card-bg: rgba(30, 30, 30, 0.7);
+            --card-bg-solid: #1e1e1e;
+            --glass: rgba(255, 255, 255, 0.05);
+            --transition: all 0.3s ease;
+            --border-radius: 16px;
+            --border-radius-sm: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Header Mobile-First */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to bottom, rgba(10, 10, 10, 0.95) 0%, transparent 100%);
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 1.5rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 16px;
+        }
+
+        .header-btn {
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-btn:hover {
+            background-color: var(--glass);
+        }
+
+        /* Navigation - Mobile First */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--card-bg-solid);
+            backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            border-top: 1px solid var(--glass);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--gray-light);
+            text-decoration: none;
+            font-size: 0.75rem;
+            transition: var(--transition);
+            padding: 8px 12px;
+            border-radius: var(--border-radius-sm);
+        }
+
+        .nav-item i {
+            font-size: 1.25rem;
+        }
+
+        .nav-item.active, .nav-item:hover {
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 80px 16px 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-bottom: 40px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            position: relative;
+            opacity: 0.6 !important;
+            background: 
+                url("https://images.pexels.com/photos/109669/pexels-photo-109669.jpeg") center/cover no-repeat;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 40px;
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        /* Cards */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--glass);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 16px;
+        }
+
+        .card-footer {
+            padding: 16px;
+            border-top: 1px solid var(--glass);
+            display: flex;
+            gap: 10px;
+        }
+
+        .card-footer button {
+            flex: 1;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .status.watched {
+            background-color: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .status.unwatched {
+            background-color: rgba(244, 67, 54, 0.2);
+            color: #F44336;
+            border: 1px solid rgba(244, 67, 54, 0.3);
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        .rating i {
+            color: gold;
+        }
+
+        /* Forms */
+        .form-container {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            border: 1px solid var(--glass);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius-sm);
+            color: var(--light);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: rgba(255, 255, 255, 0.12);
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(229, 9, 20, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(229, 9, 20, 0.1);
+            box-shadow: none;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background-color: var(--card-bg-solid);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.9);
+            transition: var(--transition);
+            border: 1px solid var(--glass);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            background-color: var(--glass);
+        }
+
+        /* Ranking */
+        .ranking-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .ranking-filters::-webkit-scrollbar {
+            display: none;
+        }
+
+        .ranking-filter {
+            background-color: var(--card-bg);
+            border: 1px solid var(--glass);
+            color: var(--gray-light);
+            padding: 10px 16px;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ranking-filter.active, .ranking-filter:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .ranking-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-sm);
+            margin-bottom: 12px;
+            transition: var(--transition);
+            border: 1px solid var(--glass);
+        }
+
+        .ranking-item:hover {
+            transform: translateX(5px);
+            border-color: var(--primary);
+        }
+
+        .ranking-position {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-right: 16px;
+            min-width: 40px;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        .ranking-info {
+            flex: 1;
+        }
+
+        .ranking-title {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .ranking-ratings {
+            display: flex;
+            gap: 15px;
+            font-size: 0.9rem;
+            color: var(--gray-light);
+        }
+
+        .ranking-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Random Movie */
+        .random-container {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            border: 1px solid var(--glass);
+        }
+
+        .random-movie {
+            font-size: 1.5rem;
+            margin: 30px 0;
+            padding: 20px;
+            background-color: rgba(229, 9, 20, 0.1);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--primary);
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--gray);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        /* Carousel for mobile */
+        .carousel {
+            display: flex;
+            overflow-x: auto;
+            gap: 16px;
+            padding: 10px 0;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .carousel-item {
+            flex: 0 0 85%;
+            scroll-snap-align: start;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid var(--primary);
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 12px 16px;
+            border-radius: var(--border-radius-sm);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-success {
+            background-color: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .alert-error {
+            background-color: rgba(244, 67, 54, 0.2);
+            color: #F44336;
+            border: 1px solid rgba(244, 67, 54, 0.3);
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .top-bar {
+                padding: 16px 24px;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .main-content {
+                padding: 100px 24px 100px;
+            }
+
+            .hero {
+                min-height: 300px;
+            }
+
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .bottom-nav {
+                display: none;
+            }
+
+            .nav-desktop {
+                display: flex;
+                gap: 24px;
+            }
+
+            .nav-desktop a {
+                color: var(--light);
+                text-decoration: none;
+                font-weight: 500;
+                transition: var(--transition);
+                padding: 8px 16px;
+                border-radius: var(--border-radius-sm);
+            }
+
+            .nav-desktop a:hover, .nav-desktop a.active {
+                background-color: var(--primary);
+                color: white;
+            }
+
+            .carousel {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                overflow: visible;
+                gap: 20px;
+            }
+
+            .carousel-item {
+                flex: 1;
+            }
+
+            .btn {
+                width: auto;
+            }
+
+            .card-footer button {
+                padding: 10px 16px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .main-content {
+                padding: 120px 32px 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <header class="top-bar">
+        <a href="#" class="logo" style="display: flex; justify-content: center; align-items: center; width: 100%; text-align: center;">
+            <span>N ♡ S</span>
+        </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <!-- Conteúdo do hero pode ser adicionado aqui se necessário -->
+            </div>
+        </section>
+
+        <!-- Seção Cadastrar Filme -->
+        <section id="add-movie" class="section active">
+            <h2 class="section-title">
+                <i class="fas fa-plus-circle"></i>
+                Cadastrar Novo Filme
+            </h2>
+            <div id="form-message"></div>
+            <div class="form-container">
+                <form id="movie-form">
+                    <div class="form-group">
+                        <label for="movie-title">Título do Filme</label>
+                        <input type="text" id="movie-title" placeholder="Ex: Interestelar" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="movie-added-by">Quem está adicionando?</label>
+                        <select id="movie-added-by" required>
+                            <option value="">Selecione</option>
+                            <option value="Sophia">Sophia</option>
+                            <option value="Nicollas">Nicollas</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="movie-genre">Gênero</label>
+                        <select id="movie-genre">
+                            <option value="">Selecione um gênero</option>
+                            <option value="Ação">Ação</option>
+                            <option value="Aventura">Aventura</option>
+                            <option value="Comédia">Comédia</option>
+                            <option value="Drama">Drama</option>
+                            <option value="Ficção Científica">Ficção Científica</option>
+                            <option value="Romance">Romance</option>
+                            <option value="Terror">Terror</option>
+                            <option value="Suspense">Suspense</option>
+                            <option value="Animação">Animação</option>
+                            <option value="Fantasia">Fantasia</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="movie-description">Descrição (opcional)</label>
+                        <textarea id="movie-description" rows="3" placeholder="Breve descrição do filme..."></textarea>
+                    </div>
+                    <button type="submit" class="btn">
+                        <i class="fas fa-plus"></i>
+                        Adicionar à Lista
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Seção Lista de Filmes -->
+        <section id="movie-list" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-list"></i>
+                Nossa Lista de Filmes
+            </h2>
+            <div id="movies-container" class="carousel">
+                <!-- Os filmes serão carregados aqui via JavaScript -->
+            </div>
+        </section>
+
+        <!-- Seção Ranking -->
+        <section id="ranking" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-trophy"></i>
+                Ranking dos Melhores Filmes
+            </h2>
+            <div class="ranking-filters">
+                <button class="ranking-filter active" data-filter="all">
+                    <i class="fas fa-star"></i>
+                    Todos
+                </button>
+                <button class="ranking-filter" data-filter="sophia">
+                    <i class="fas fa-user"></i>
+                    Sophia
+                </button>
+                <button class="ranking-filter" data-filter="nicollas">
+                    <i class="fas fa-user"></i>
+                    Nicollas
+                </button>
+            </div>
+            <div id="ranking-container">
+                <!-- O ranking será carregado aqui via JavaScript -->
+            </div>
+        </section>
+
+        <!-- Seção Sortear Filme -->
+        <section id="random" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-random"></i>
+                Sortear Filme para Assistir
+            </h2>
+            <div class="random-container">
+                <p>Clique no botão abaixo para sortear um filme da lista de não assistidos</p>
+                <button id="random-movie-btn" class="btn">
+                    <i class="fas fa-random"></i>
+                    Sortear Filme
+                </button>
+                <div id="random-result" class="random-movie">
+                    <!-- O filme sorteado aparecerá aqui -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation - Mobile -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active" data-section="add-movie">
+            <i class="fas fa-plus-circle"></i>
+            <span>Cadastrar</span>
+        </a>
+        <a href="#" class="nav-item" data-section="movie-list">
+            <i class="fas fa-film"></i>
+            <span>Filmes</span>
+        </a>
+        <a href="#" class="nav-item" data-section="ranking">
+            <i class="fas fa-trophy"></i>
+            <span>Ranking</span>
+        </a>
+        <a href="#" class="nav-item" data-section="random">
+            <i class="fas fa-random"></i>
+            <span>Sortear</span>
+        </a>
+    </nav>
+
+    <!-- Modal para adicionar notas -->
+    <div class="modal-overlay" id="rating-modal">
+        <div class="modal">
+            <button class="close-modal">&times;</button>
+            <h3>Avaliar Filme</h3>
+            <form id="rating-form">
+                <input type="hidden" id="rating-movie-id">
+                <div class="form-group">
+                    <label for="sophia-rating">Nota da Sophia (0-10)</label>
+                    <input type="number" id="sophia-rating" min="0" max="10" step="0.5">
+                </div>
+                <div class="form-group">
+                    <label for="nicollas-rating">Nota do Nicollas (0-10)</label>
+                    <input type="number" id="nicollas-rating" min="0" max="10" step="0.5">
+                </div>
+                <button type="submit" class="btn">
+                    <i class="fas fa-star"></i>
+                    Salvar Avaliações
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import { createClient } from "https://esm.sh/@supabase/supabase-js";
+
+        // Configuração do Supabase
+        const supabaseUrl = "https://pcbtqemqzvhmxzdwelrv.supabase.co";
+        const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjYnRxZW1xenZobXh6ZHdlbHJ2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjMxNjk3MzUsImV4cCI6MjA3ODc0NTczNX0.CwTyuwcGiKyk_UV_d5nYu5SG6DJVWeRllc69mpqi5pk";
+        const supabase = createClient(supabaseUrl, supabaseKey);
+
+        // Elementos DOM
+        const movieForm = document.getElementById('movie-form');
+        const moviesContainer = document.getElementById('movies-container');
+        const rankingContainer = document.getElementById('ranking-container');
+        const randomMovieBtn = document.getElementById('random-movie-btn');
+        const randomResult = document.getElementById('random-result');
+        const ratingModal = document.getElementById('rating-modal');
+        const ratingForm = document.getElementById('rating-form');
+        const closeModalBtn = document.querySelector('.close-modal');
+        const navLinks = document.querySelectorAll('.nav-link, .nav-item');
+        const sections = document.querySelectorAll('.section');
+        const rankingFilters = document.querySelectorAll('.ranking-filter');
+        const formMessage = document.getElementById('form-message');
+
+        // Funções
+        async function loadMovies() {
+            try {
+                moviesContainer.innerHTML = '<div class="spinner"></div>';
+                
+                console.log('Carregando filmes do Supabase...');
+                const { data, error } = await supabase
+                    .from('TabelaFIlme')  // Nome exato da tabela com I maiúsculo
+                    .select('*')
+                    .order('id', { ascending: false });
+                
+                if (error) {
+                    console.error('Erro ao carregar filmes:', error);
+                    throw error;
+                }
+                
+                console.log('Filmes carregados:', data);
+                return data || [];
+            } catch (error) {
+                console.error('Erro ao carregar filmes:', error);
+                showMessage('Erro ao carregar filmes. Verifique o console para mais detalhes.', 'error');
+                return [];
+            }
+        }
+
+        async function addMovie(movie) {
+            try {
+                console.log('Adicionando filme:', movie);
+                const { data, error } = await supabase
+                    .from('TabelaFIlme')  // Nome exato da tabela com I maiúsculo
+                    .insert([movie])
+                    .select();
+                
+                if (error) {
+                    console.error('Erro ao adicionar filme:', error);
+                    throw error;
+                }
+                
+                console.log('Filme adicionado com sucesso:', data);
+                return data ? data[0] : null;
+            } catch (error) {
+                console.error('Erro ao adicionar filme:', error);
+                showMessage('Erro ao adicionar filme. Verifique o console para mais detalhes.', 'error');
+                return null;
+            }
+        }
+
+        async function updateMovie(id, updates) {
+            try {
+                console.log('Atualizando filme:', id, updates);
+                const { data, error } = await supabase
+                    .from('TabelaFIlme')  // Nome exato da tabela com I maiúsculo
+                    .update(updates)
+                    .eq('id', id)
+                    .select();
+                
+                if (error) {
+                    console.error('Erro ao atualizar filme:', error);
+                    throw error;
+                }
+                
+                console.log('Filme atualizado com sucesso:', data);
+                return data ? data[0] : null;
+            } catch (error) {
+                console.error('Erro ao atualizar filme:', error);
+                showMessage('Erro ao atualizar filme. Verifique o console para mais detalhes.', 'error');
+                return null;
+            }
+        }
+
+        function showMessage(message, type = 'success') {
+            formMessage.innerHTML = `
+                <div class="alert alert-${type}">
+                    <i class="fas fa-${type === 'success' ? 'check' : 'exclamation-triangle'}"></i>
+                    ${message}
+                </div>
+            `;
+            
+            // Remove a mensagem após 5 segundos
+            setTimeout(() => {
+                formMessage.innerHTML = '';
+            }, 5000);
+        }
+
+        async function renderMovies() {
+            const movies = await loadMovies();
+            
+            if (movies.length === 0) {
+                moviesContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-film"></i>
+                        <h3>Nenhum filme cadastrado ainda</h3>
+                        <p>Adicione seu primeiro filme usando o formulário acima</p>
+                    </div>
+                `;
+                return;
+            }
+
+            moviesContainer.innerHTML = '';
+            movies.forEach(movie => {
+                const card = document.createElement('div');
+                card.className = 'card carousel-item';
+                
+                const statusClass = movie.Visto ? 'watched' : 'unwatched';
+                const statusText = movie.Visto ? 'Assistido' : 'Não Assistido';
+                
+                let ratingsHTML = '';
+                if (movie.Visto) {
+                    ratingsHTML = `
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <span>Sophia: ${movie.NotaSophia || '-'}</span>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <span>Nicollas: ${movie.NotaNicollas || '-'}</span>
+                        </div>
+                    `;
+                }
+                
+                card.innerHTML = `
+                    <div class="card-header">
+                        <h3 class="card-title">${movie.NomeFilme}</h3>
+                        <span class="status ${statusClass}">${statusText}</span>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Adicionado por:</strong> ${movie.QuemAdicionou}</p>
+                        <p><strong>Gênero:</strong> ${movie.Genero || 'Não informado'}</p>
+                        ${movie.Descricao ? `<p><strong>Descrição:</strong> ${movie.Descricao}</p>` : ''}
+                        ${ratingsHTML}
+                    </div>
+                    <div class="card-footer">
+                        ${!movie.Visto ? `
+                            <button class="btn mark-watched" data-id="${movie.id}">
+                                <i class="fas fa-check"></i>
+                                Visto
+                            </button>
+                        ` : ''}
+                        <button class="btn btn-secondary rate-movie" data-id="${movie.id}">
+                            <i class="fas fa-star"></i>
+                            ${movie.Visto ? 'Alterar' : 'Avaliar'}
+                        </button>
+                    </div>
+                `;
+                
+                moviesContainer.appendChild(card);
+            });
+
+            // Adicionar event listeners aos botões
+            document.querySelectorAll('.mark-watched').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const movieId = e.target.closest('.mark-watched').dataset.id;
+                    markAsWatched(movieId);
+                });
+            });
+
+            document.querySelectorAll('.rate-movie').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const movieId = e.target.closest('.rate-movie').dataset.id;
+                    openRatingModal(movieId);
+                });
+            });
+        }
+
+        async function markAsWatched(movieId) {
+            const updated = await updateMovie(movieId, { Visto: true });
+            if (updated) {
+                showMessage('Filme marcado como assistido!', 'success');
+                renderMovies();
+                renderRanking();
+            }
+        }
+
+        async function openRatingModal(movieId) {
+            try {
+                // Buscar dados atuais do filme
+                const { data, error } = await supabase
+                    .from('TabelaFIlme')
+                    .select('*')
+                    .eq('id', movieId)
+                    .single();
+                
+                if (error) throw error;
+                
+                document.getElementById('rating-movie-id').value = movieId;
+                document.getElementById('sophia-rating').value = data.NotaSophia || '';
+                document.getElementById('nicollas-rating').value = data.NotaNicollas || '';
+                ratingModal.classList.add('active');
+            } catch (error) {
+                console.error('Erro ao carregar dados do filme:', error);
+                showMessage('Erro ao carregar dados do filme.', 'error');
+            }
+        }
+
+        function closeRatingModal() {
+            ratingModal.classList.remove('active');
+        }
+
+        async function renderRanking(filter = 'all') {
+            const movies = await loadMovies();
+            
+            // Filtrar apenas filmes assistidos
+            const watchedMovies = movies.filter(movie => movie.Visto);
+            
+            if (watchedMovies.length === 0) {
+                rankingContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-film"></i>
+                        <h3>Nenhum filme assistido ainda</h3>
+                        <p>Assista a alguns filmes para começar o ranking</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Calcular média para cada filme
+            const moviesWithAvg = watchedMovies.map(movie => {
+                let avgRating = 0;
+                
+                if (filter === 'sophia') {
+                    avgRating = movie.NotaSophia || 0;
+                } else if (filter === 'nicollas') {
+                    avgRating = movie.NotaNicollas || 0;
+                } else {
+                    const ratings = [];
+                    if (movie.NotaSophia) ratings.push(movie.NotaSophia);
+                    if (movie.NotaNicollas) ratings.push(movie.NotaNicollas);
+                    
+                    if (ratings.length > 0) {
+                        avgRating = ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length;
+                    }
+                }
+                
+                return { ...movie, avgRating };
+            });
+
+            // Ordenar por média
+            moviesWithAvg.sort((a, b) => b.avgRating - a.avgRating);
+            
+            rankingContainer.innerHTML = '';
+            moviesWithAvg.forEach((movie, index) => {
+                const rankingItem = document.createElement('div');
+                rankingItem.className = 'ranking-item';
+                
+                rankingItem.innerHTML = `
+                    <div class="ranking-position">${index + 1}</div>
+                    <div class="ranking-info">
+                        <h3 class="ranking-title">${movie.NomeFilme}</h3>
+                        <div class="ranking-ratings">
+                            <div class="ranking-rating">
+                                <i class="fas fa-star"></i>
+                                <span>Sophia: ${movie.NotaSophia || '-'}</span>
+                            </div>
+                            <div class="ranking-rating">
+                                <i class="fas fa-star"></i>
+                                <span>Nicollas: ${movie.NotaNicollas || '-'}</span>
+                            </div>
+                            ${filter === 'all' ? `
+                                <div class="ranking-rating">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>Média: ${movie.avgRating.toFixed(1)}</span>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+                
+                rankingContainer.appendChild(rankingItem);
+            });
+        }
+
+        async function getRandomMovie() {
+            const movies = await loadMovies();
+            const unwatchedMovies = movies.filter(movie => !movie.Visto);
+            
+            if (unwatchedMovies.length === 0) {
+                randomResult.innerHTML = `
+                    <p>Não há filmes não assistidos na lista!</p>
+                    <p>Adicione mais filmes ou marque alguns como não assistidos.</p>
+                `;
+                return;
+            }
+            
+            const randomIndex = Math.floor(Math.random() * unwatchedMovies.length);
+            const randomMovie = unwatchedMovies[randomIndex];
+            
+            randomResult.innerHTML = `
+                <h3>${randomMovie.NomeFilme}</h3>
+                <p>${randomMovie.Genero ? `Gênero: ${randomMovie.Genero}` : ''}</p>
+                ${randomMovie.Descricao ? `<p>${randomMovie.Descricao}</p>` : ''}
+                <p><strong>Adicionado por:</strong> ${randomMovie.QuemAdicionou}</p>
+            `;
+        }
+
+        // Event Listeners
+        movieForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const title = document.getElementById('movie-title').value;
+            const addedBy = document.getElementById('movie-added-by').value;
+            const genre = document.getElementById('movie-genre').value;
+            const description = document.getElementById('movie-description').value;
+            
+            const newMovie = {
+                NomeFilme: title,
+                QuemAdicionou: addedBy,
+                Genero: genre,
+                Descricao: description,
+                NotaNicollas: null,
+                NotaSophia: null,
+                Visto: false
+            };
+            
+            const added = await addMovie(newMovie);
+            if (added) {
+                // Limpar formulário
+                movieForm.reset();
+                
+                // Recarregar a lista de filmes
+                renderMovies();
+                
+                // Mostrar mensagem de sucesso
+                showMessage('Filme adicionado com sucesso!', 'success');
+            }
+        });
+
+        ratingForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const movieId = document.getElementById('rating-movie-id').value;
+            const sophiaRating = parseFloat(document.getElementById('sophia-rating').value);
+            const nicollasRating = parseFloat(document.getElementById('nicollas-rating').value);
+            
+            const updates = {
+                Visto: true
+            };
+            
+            if (!isNaN(sophiaRating)) {
+                updates.NotaSophia = sophiaRating;
+            }
+            
+            if (!isNaN(nicollasRating)) {
+                updates.NotaNicollas = nicollasRating;
+            }
+            
+            const updated = await updateMovie(movieId, updates);
+            if (updated) {
+                showMessage('Avaliações salvas com sucesso!', 'success');
+                renderMovies();
+                renderRanking();
+                closeRatingModal();
+            }
+        });
+
+        closeModalBtn.addEventListener('click', closeRatingModal);
+        ratingModal.addEventListener('click', (e) => {
+            if (e.target === ratingModal) {
+                closeRatingModal();
+            }
+        });
+
+        randomMovieBtn.addEventListener('click', getRandomMovie);
+
+        // Navegação entre seções
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Atualizar links ativos
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                
+                // Mostrar seção correspondente
+                const sectionId = link.dataset.section;
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === sectionId) {
+                        section.classList.add('active');
+                    }
+                });
+                
+                // Atualizar conteúdo se necessário
+                if (sectionId === 'movie-list') {
+                    renderMovies();
+                } else if (sectionId === 'ranking') {
+                    renderRanking();
+                }
+            });
+        });
+
+        // Filtros do ranking
+        rankingFilters.forEach(filter => {
+            filter.addEventListener('click', () => {
+                rankingFilters.forEach(f => f.classList.remove('active'));
+                filter.classList.add('active');
+                
+                renderRanking(filter.dataset.filter);
+            });
+        });
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Inicializando aplicação...');
+            renderMovies();
+            renderRanking();
+        });
+    </script>
+</body>
+</html>
